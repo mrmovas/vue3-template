@@ -1,6 +1,6 @@
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
-import vitePrerender from 'vite-plugin-prerender'
+import vitePrerender from 'vite-prerender-plugin'
 
 
 // https://vite.dev/config/
