@@ -16,12 +16,31 @@ export const useAuthStore = defineStore('auth', {
 
     actions: {
         async fetchSession(): Promise<void> {
-            // Only fetch once per app lifecycle
             if (this.isFetched) return
 
-            const { data } = await authClient.getSession()
-            this.user = data?.user ?? null
-            this.isFetched = true
+            try {
+                const timeout = new Promise<never>((_, reject) =>
+                    setTimeout(() => reject(new Error('auth timeout')), 3000)
+                )
+                const { data } = await Promise.race([authClient.getSession(), timeout])
+                this.user = data?.user ?? null
+            } catch {
+                this.user = null
+            } finally {
+                this.isFetched = true
+            }
+        },
+
+        // Background re-validation — bypasses isFetched so it always hits the server
+        async verifySession(): Promise<void> {
+            try {
+                const { data } = await authClient.getSession()
+                this.user = data?.user ?? null
+            } catch {
+                this.user = null
+            } finally {
+                this.isFetched = true
+            }
         },
 
         async logout(): Promise<void> {
@@ -33,5 +52,10 @@ export const useAuthStore = defineStore('auth', {
 
     getters: {
         isLoggedIn: (state): boolean => !!state.user,
+    },
+
+    // Only persist the user - isFetched always resets to false on reload
+    persist: {
+        pick: ['user'],
     },
 })

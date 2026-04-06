@@ -1,11 +1,18 @@
 <script setup lang="ts">
-    import { onMounted } from 'vue'
+    import { watch } from 'vue'
+    import { useRouter, useRoute } from 'vue-router'
+    import { useAuthStore } from './stores/auth'
     import Concent from './components/Concent.vue'
 
-    onMounted(async () => {
-        const { useAuthStore } = await import('./stores/auth')
-        const auth = useAuthStore()
-        auth.fetchSession()
+    const auth = useAuthStore()
+    const router = useRouter()
+    const route = useRoute()
+
+    // If background verification invalidates the session while on a protected page, redirect
+    watch(() => auth.user, (user) => {
+        if (!user && auth.isFetched && route.meta.requiresAuth) {
+            router.push({ path: '/', query: { redirect: route.fullPath } })
+        }
     })
 </script>
 
