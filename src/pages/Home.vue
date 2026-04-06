@@ -1,19 +1,17 @@
 <script setup lang="ts">
 import { useHead } from '@vueuse/head'
+import app from '@/config/app'
 
 useHead({
-    title: 'Home — My App',
+    title: 'Home',
     meta: [
-        { name: 'description', content: 'Welcome to the home page of My App.' },
-        { property: 'og:title', content: 'Home — My App' },
-        { property: 'og:description', content: 'Welcome to the home page.' },
+        { name: 'description', content: app.description },
+        { property: 'og:title', content: app.name },
+        { property: 'og:description', content: app.description },
+        { name: 'twitter:title', content: app.name },
+        { name: 'twitter:description', content: app.description },
     ],
 })
-
-// check if user is authenticated and redirect if not
-// const auth = useAuthStore()
-// auth.isLoggedIn
-// auth.user
 </script>
 
 <template>

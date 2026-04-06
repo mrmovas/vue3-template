@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useConsentStore } from '../stores/consent'
+import { useConsentStore } from '@/stores/consent'
 const consent = useConsentStore()
 </script>
 

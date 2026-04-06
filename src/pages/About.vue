@@ -1,12 +1,16 @@
 <script setup lang="ts">
 import { useHead } from '@vueuse/head'
 
+const description = 'Learn more about this Vue 3 starter template and everything it includes.'
+
 useHead({
-    title: 'About — My App',
+    title: 'About',
     meta: [
-        { name: 'description', content: 'Learn more about My App.' },
-        { property: 'og:title', content: 'About — My App' },
-        { property: 'og:description', content: 'Learn more about us.' },
+        { name: 'description', content: description },
+        { property: 'og:title', content: 'About' },
+        { property: 'og:description', content: description },
+        { name: 'twitter:title', content: 'About' },
+        { name: 'twitter:description', content: description },
     ],
 })
 </script>

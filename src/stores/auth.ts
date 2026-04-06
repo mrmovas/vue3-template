@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { authClient } from '../lib/auth'
+import { authClient } from '@/lib/auth'
 
 type User = typeof authClient.$Infer.Session.user
 
