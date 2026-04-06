@@ -1,6 +1,5 @@
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
-import { vitePrerenderPlugin } from 'vite-prerender-plugin'
 import tailwindcss from '@tailwindcss/vite'
 import vueDevTools from 'vite-plugin-vue-devtools'
 
@@ -10,10 +9,6 @@ export default defineConfig({
     plugins: [
         vue(),
         tailwindcss(),
-        vitePrerenderPlugin({
-            // List every route you want prerendered
-            routes: ['/', '/about'],
-        }),
         vueDevTools(),
     ],
     ssgOptions: {

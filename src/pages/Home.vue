@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { useHead } from '@vueuse/head'
 
 useHead({
@@ -9,6 +9,11 @@ useHead({
         { property: 'og:description', content: 'Welcome to the home page.' },
     ],
 })
+
+// check if user is authenticated and redirect if not
+// const auth = useAuthStore()
+// auth.isLoggedIn
+// auth.user
 </script>
 
 <template>

@@ -1,5 +1,12 @@
-<script setup>
-    
+<script setup lang="ts">
+    import { onMounted } from 'vue'
+    import Concent from './components/Concent.vue'
+
+    onMounted(async () => {
+        const { useAuthStore } = await import('./stores/auth')
+        const auth = useAuthStore()
+        auth.fetchSession()
+    })
 </script>
 
 <template>
@@ -9,17 +16,18 @@
                 to="/"
                 class="font-medium transition-colors"
                 style="color: var(--color-muted);"
-                @mouseenter="e => e.target.style.color = 'var(--color-accent)'"
-                @mouseleave="e => e.target.style.color = 'var(--color-muted)'"
+                @mouseenter="e => (e.target as HTMLElement).style.color = 'var(--color-accent)'"
+                @mouseleave="e => (e.target as HTMLElement).style.color = 'var(--color-muted)'"
             >Home</RouterLink>
             <RouterLink
                 to="/about"
                 class="font-medium transition-colors"
                 style="color: var(--color-muted);"
-                @mouseenter="e => e.target.style.color = 'var(--color-accent)'"
-                @mouseleave="e => e.target.style.color = 'var(--color-muted)'"
+                @mouseenter="e => (e.target as HTMLElement).style.color = 'var(--color-accent)'"
+                @mouseleave="e => (e.target as HTMLElement).style.color = 'var(--color-muted)'"
             >About</RouterLink>
         </nav>
         <RouterView />
+        <Concent />
     </div>
 </template>
