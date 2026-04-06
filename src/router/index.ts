@@ -6,6 +6,7 @@ import About from '../pages/About.vue'
 declare module 'vue-router' {
     interface RouteMeta {
         requiresAuth?: boolean;
+        layout?: string;
     }
 }
 
@@ -18,7 +19,6 @@ export const routes: RouteRecordRaw[] = [
     {
         path: '/about',
         component: About,
-        meta: { requiresAuth: true }
     },
     // {
     //     path: '/profile',

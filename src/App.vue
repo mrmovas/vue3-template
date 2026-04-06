@@ -1,5 +1,5 @@
 <script setup lang="ts">
-    import { watch } from 'vue'
+    import { computed, watch } from 'vue'
     import { useRouter, useRoute } from 'vue-router'
     import { useAuthStore } from './stores/auth'
     import Concent from './components/Concent.vue'
@@ -14,27 +14,18 @@
             router.push({ path: '/', query: { redirect: route.fullPath } })
         }
     })
+
+    const layouts = import.meta.glob('./layouts/*.vue', { eager: true }) as Record<string, { default: object }>
+
+    const layout = computed(() => {
+        const name = route.meta.layout ?? 'DefaultLayout'
+        return layouts[`./layouts/${name}.vue`]?.default
+    })
 </script>
 
 <template>
-    <div class="min-h-screen" style="background-color: var(--color-bg); color: white;">
-        <nav class="flex justify-center gap-8 items-center px-6 py-4 border-b" style="background-color: var(--color-surface); border-color: var(--color-border);">
-            <RouterLink
-                to="/"
-                class="font-medium transition-colors"
-                style="color: var(--color-muted);"
-                @mouseenter="e => (e.target as HTMLElement).style.color = 'var(--color-accent)'"
-                @mouseleave="e => (e.target as HTMLElement).style.color = 'var(--color-muted)'"
-            >Home</RouterLink>
-            <RouterLink
-                to="/about"
-                class="font-medium transition-colors"
-                style="color: var(--color-muted);"
-                @mouseenter="e => (e.target as HTMLElement).style.color = 'var(--color-accent)'"
-                @mouseleave="e => (e.target as HTMLElement).style.color = 'var(--color-muted)'"
-            >About</RouterLink>
-        </nav>
+    <component :is="layout">
         <RouterView />
-        <Concent />
-    </div>
+    </component>
+    <Concent />
 </template>
