@@ -29,6 +29,7 @@ A production-ready Vue 3 client-side application template built with Vite. Desig
 
 ## Project Structure
 
+```
 src/
 ├── components/
 ├── layouts/
@@ -36,6 +37,7 @@ src/
 ├── pages/
 ├── router/
 └── stores/
+```
 
 ## Getting Started
 
