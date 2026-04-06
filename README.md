@@ -2,6 +2,8 @@
 
 A production-ready Vue 3 client-side application template built with Vite. Designed to work as a standalone frontend that connects to a separate backend API.
 
+> This template is still in development.
+
 ## Stack
 
 | Technology | Purpose |
