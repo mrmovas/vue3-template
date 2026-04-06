@@ -52,9 +52,13 @@ export const useAuthStore = defineStore('auth', {
 
     getters: {
         isLoggedIn: (state): boolean => !!state.user,
+
+        // Customize this check to match your user role field
+        isAdmin: (state): boolean => state.user?.role === 'admin',
     },
 
-    // Only persist the user - isFetched always resets to false on reload
+    // Save 'user' to localStorage so it survives page reloads.
+    // 'isFetched' is intentionally excluded so the session is always re-validated on reload.
     persist: {
         pick: ['user'],
     },

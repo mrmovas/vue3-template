@@ -23,28 +23,32 @@ export const createApp = ViteSSG(
 
             const auth = useAuthStore()
 
-            // Protected route - must have valid session
-            if (to.meta.requiresAuth) {
-                
-                // Cached session - let through immediately, re-validate in background
-                // App.vue watches for invalidation and will redirect if needed
-                if (auth.isLoggedIn) auth.verifySession()
-                
-                // No cache, first visit - must wait for the server
-                else if (!auth.isFetched) {
-                    await auth.fetchSession()
-                    if (!auth.isLoggedIn) return { path: '/', query: { redirect: to.fullPath } }
-                } 
-                
-                // Already fetched, no user - redirect
-                else {
-                    return { path: '/', query: { redirect: to.fullPath } }
+            // ----- PROTECTED ROUTES --------------------------------------------------
+            // Resolve session once before checking any protected route
+            if (to.meta.requiresAuth || to.meta.requiresAdmin) {
+                // Fetch session if not yet resolved
+                if (!auth.isFetched) await auth.fetchSession()
+                else auth.verifySession() // otherwise silently re-validate in background
+
+                // Admin pages - 404 for everyone who isn't a logged-in admin
+                // 404 instead of 403/401 to hide page existence from non-admins
+                if (to.meta.requiresAdmin) {
+                    if(auth.isLoggedIn && auth.isAdmin) return // is admin, allow
+                    return { path: '/404' } // redirect to 404 - hides page existence
                 }
-            } 
+
+                // Auth-only pages - redirect to login if not logged in
+                if (to.meta.requiresAuth && !auth.isLoggedIn) {
+                    return { path: '/login', query: { redirect: to.fullPath } }
+                }
+            }
             
-            // Public route - fetch or verify in background, never block
-            else if (!auth.isFetched) {
-                auth.isLoggedIn ? auth.verifySession() : auth.fetchSession()
+            
+            // ----- PUBLIC ROUTES --------------------------------------------------
+            // Silently fetch or re-validate in background, never block navigation
+            else {
+                if (!auth.isFetched) auth.fetchSession()        // first visit
+                else if (auth.isLoggedIn) auth.verifySession()  // re-validate if logged in
             }
         })
     }
