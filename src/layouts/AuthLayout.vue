@@ -28,7 +28,7 @@ useHead({
 
 
 <template>
-    <div class="min-h-screen" style="background-color: var(--color-bg);">
+    <div class="min-h-screen">
         <slot />
     </div>
 </template>

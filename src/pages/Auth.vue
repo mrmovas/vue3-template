@@ -49,8 +49,8 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="min-h-screen flex items-center justify-center bg-gray-50 p-8">
-    <div class="bg-white border border-gray-200 rounded-xl p-10 w-full max-w-md">
+  <div class="min-h-screen flex items-center justify-center p-8">
+    <div class="rounded-xl p-10 w-full max-w-md" style="background: var(--color-surface); border: 1px solid var(--color-border);">
 
         <!-- Alert Boxes -->
         <div v-if="errorMessage" class="mb-4 px-4 py-3 rounded-lg text-sm border" style="color: var(--color-danger); border-color: var(--color-danger); background-color: color-mix(in srgb, var(--color-danger) 8%, transparent);">
@@ -80,7 +80,8 @@ onMounted(() => {
 
         <RouterLink
             to="/"
-            class="inline-flex items-center gap-1 mt-6 text-[13px] text-gray-400 underline underline-offset-2 hover:text-gray-700 transition-colors"
+            class="inline-flex items-center gap-1 mt-6 text-[13px] underline underline-offset-2 transition-opacity hover:opacity-60"
+            style="color: var(--color-muted);"
         >
             ← Back to home
         </RouterLink>
