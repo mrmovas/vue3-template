@@ -25,7 +25,7 @@ export const createApp = ViteSSG(
 
             // ----- PROTECTED ROUTES --------------------------------------------------
             // Resolve session once before checking any protected route
-            if (to.meta.requiresAuth || to.meta.requiresAdmin) {
+            if (to.meta.requiresAuth || to.meta.requiresAdmin || to.meta.onlyUnauthenticated) {
                 // Fetch session if not yet resolved
                 if (!auth.isFetched) await auth.fetchSession()
                 else auth.verifySession() // otherwise silently re-validate in background
@@ -41,9 +41,14 @@ export const createApp = ViteSSG(
                 if (to.meta.requiresAuth && !auth.isLoggedIn) {
                     return { path: '/login', query: { redirect: to.fullPath } }
                 }
+
+                // Unauthenticated-only pages - redirect to home if already logged in
+                if (to.meta.onlyUnauthenticated && auth.isLoggedIn) {
+                    return { path: '/' }
+                }
             }
-            
-            
+
+
             // ----- PUBLIC ROUTES --------------------------------------------------
             // Silently fetch or re-validate in background, never block navigation
             else {

@@ -4,7 +4,7 @@ const app = {
     ogImage: '/og-image.png',
 
     auth: {
-        baseURL: 'http://localhost:3000/api/auth', // Replace with your auth API URL
+        baseURL: 'http://localhost:4000/api/auth', // Replace with your auth API URL
     }
 }
 

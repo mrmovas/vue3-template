@@ -46,7 +46,7 @@ export const useAuthStore = defineStore('auth', {
         async logout(): Promise<void> {
             await authClient.signOut()
             this.user = null
-            this.isFetched = false
+            this.isFetched = true // avoid unnecessary refetch on next fetchSession call, since we know the session is now invalid
         },
     },
 
