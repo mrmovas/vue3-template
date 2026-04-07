@@ -1,8 +1,14 @@
 # Vue 3 SPA Starter
 
-A production-ready Vue 3 client-side application template built with Vite. Designed to work as a standalone frontend that connects to a separate backend API.
+> **Current version 1.0.0-beta** - A production-ready Vue 3 SPA template built with Vite, TypeScript, and Tailwind CSS. Designed to connect to a separate backend API.
 
-> This template is still in development.
+This project is being created to learn and provide a template for me and others to quickly set up a frontend application using Vue to avoid having to rewrite the same code for every project, to help focus on the unique features of the application and not have to worry about building from scratch every time.
+
+This boilerplate is using [Better-Auth](https://better-auth.com/) Client's library for handling authentication; it uses TypeScript for type safety and a better development experience, and it's designed to seamlessly integrate with my backend template [Express-BetterAuth-Boilerplate](https://github.com/mrmovas/Express-BetterAuth-Boilerplate)
+
+Pages have been set up to cover common use cases like SEO, navigation, authentication and protected routes, but the template is flexible and can be easily modified to fit the needs of your project.
+
+![Vue3-BetterAuth-Template](./docs/image.jpg)
 
 ## Stack
 
@@ -32,6 +38,8 @@ A production-ready Vue 3 client-side application template built with Vite. Desig
 ```
 src/
 ├── components/
+├── composables/
+├── config/
 ├── layouts/
 ├── lib/
 ├── pages/
